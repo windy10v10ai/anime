@@ -42,6 +42,23 @@
 - `src/vscripts/api/api-client.local.ts`：仓库里放原版的空占位，本地用与原版同一把 key 并设 `skip-worktree`；原版轮替 key 时同步复制一份过来，二次元版也要在下次轮替前发一次版
 - 离线玩家数据 `game/scripts/kv/`（不进仓库）：从原版复制，原版导出后会顺手复制
 - 发布：用 Workshop Tools 以 `-addon windyanime` 上传到 `3788870952`；原版测试服 `2636824668` 有原版开发者在用，不借用
+- 发布由用户本人在 Workshop Manager 里上传：该 addon 对应的行显示 `FileID: 18446744073709551615`，对不上 `3788870952`，执行者认不出目标行，不要代为提交
+
+## 更新日志
+
+同步原版的发版，日志只写一行「同步原版最新内容」，点出原版这次的主题，不逐条抄原版日志（用户 2026-12-01 定）。二次元版自己的改动（外观、地图）才另列条目。例：
+
+```
+[b]游戏性更新 v6.00[/b]
+
+- 同步原版6周年最新内容
+```
+
+```
+[b]Gameplay update v6.00[/b]
+
+- Synced with the latest 6th Anniversary content from the original
+```
 
 ## 已知问题
 
