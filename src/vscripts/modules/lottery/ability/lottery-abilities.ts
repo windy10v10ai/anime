@@ -42,7 +42,6 @@ export const abilityTiersActive: Tier[] = [
       'bloodseeker_blood_mist2', // 血魔 血雾
       'ability_trigger_on_active', //紫蝴蝶
       'brewmaster_drunken_boxing', // 酒仙 醉拳
-      'juggernaut_blade_fury_custom', // 剑圣 觉醒剑刃风暴
       'ability_fate_roulette', // 命运轮盘
     ],
   },
@@ -202,7 +201,7 @@ export const abilityTiersPassive: Tier[] = [
       'faceless_void_time_lock', // 时间锁定
       'dazzle_good_juju', // 善咒
       'templar_assassin_psi_blades', // 灵能之刃
-      'luna_moon_glaive', // 月刃
+      // 'luna_moon_glaive', // 月刃：与天生一对等交互有 bug 且极卡，已移出抽选池
       'phantom_assassin_coup_de_grace', // 恩赐解脱
       'slardar_bash', // 深海重击
       'clinkz_infernal_shred2', // 克林克兹先天 地狱之裂
@@ -372,3 +371,16 @@ export const butterflyPassiveAbilities = [
   'ability_trigger_on_attacked', // 金蝴蝶
   'ability_trigger_on_move', // 橙影蝴蝶
 ];
+
+// 英雄自带技能与抽选技能叠加会出 bug 或过强时，该英雄不会抽到对应技能
+// 月刃每次弹射都算完整攻击，会反复触发攻击类被动，额外攻击又带出新的弹射，叠成无限攻击
+export const heroAbilityConflicts: Record<string, string[]> = {
+  luna_moon_glaive: [
+    'jakiro_double_trouble2', // 天生一对
+    'faceless_void_time_lock', // 时间锁定
+    'weaver_geminate_attack', // 连击
+    'muerta_gunslinger', // 神枪在手
+    'medusa_split_shot', // 分裂箭
+    'ability_trigger_learned_skills', // 蓝蝴蝶
+  ],
+};
