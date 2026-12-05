@@ -9,6 +9,7 @@ import { useNetTable } from '../../shared/hooks/useNetTable';
 interface LotteryRowProps {
   type: AbilityItemType;
   onOpenMember?: () => void;
+  showDotaIcons: boolean;
 }
 
 // lotteryDataTableName function
@@ -22,7 +23,7 @@ const getLotteryDataTableName = (type: AbilityItemType) => {
   }
 };
 
-const LotteryRow: React.FC<LotteryRowProps> = ({ type, onOpenMember }) => {
+const LotteryRow: React.FC<LotteryRowProps> = ({ type, onOpenMember, showDotaIcons }) => {
   // 初始化 从nettable中获取数据
   const lotteryDataTableName = getLotteryDataTableName(type);
   const steamAccountId = GetLocalPlayerSteamAccountID();
@@ -69,11 +70,12 @@ const LotteryRow: React.FC<LotteryRowProps> = ({ type, onOpenMember }) => {
         <>
           {lotteryData.map((lotteryDto, index) => (
             <LotteryAbilityItem
-              key={`${type}-${index}`}
+              key={`${index}-${lotteryDto.name}`}
               level={lotteryDto.level}
               name={lotteryDto.name}
               type={type}
               pickedAbilityName={pickedAbilityName}
+              showDotaIcons={showDotaIcons}
             />
           ))}
         </>

@@ -1,16 +1,23 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { colors } from '../colors';
+import { getDotaIconPath } from '../dota-icons';
 import { AbilityItemType } from '../../../../common/dto/lottery';
 interface LotteryAbilityItemProps {
   level: number;
   name: string;
   type: AbilityItemType;
   pickedAbilityName: string | undefined;
+  showDotaIcons: boolean;
 }
-const itemStyle = {
+const itemStyle: Partial<VCSSStyleDeclaration> = {
   width: '80px',
-  flowChildren: 'down',
+  height: '80px',
   margin: '16px',
+};
+const iconStyle: Partial<VCSSStyleDeclaration> = {
+  width: '100%',
+  height: '100%',
+  borderRadius: '5px',
 };
 
 const getBoxColor = (level: number) => {
@@ -35,7 +42,18 @@ const LotteryAbilityItem: React.FC<LotteryAbilityItemProps> = ({
   name,
   type,
   pickedAbilityName,
+  showDotaIcons,
 }) => {
+  const image = useRef<ImagePanel>(null);
+  const [dotaIconLoaded, setDotaIconLoaded] = useState(false);
+  const dotaIconPath = getDotaIconPath(name);
+
+  useEffect(() => {
+    if (showDotaIcons && dotaIconPath && !dotaIconLoaded) {
+      image.current?.SetImage(dotaIconPath);
+    }
+  }, [showDotaIcons, dotaIconPath, dotaIconLoaded]);
+
   // Tier5 使用彩虹色动画，不需要固定颜色的 box-shadow
   const imageStyle =
     level === 5
@@ -55,7 +73,6 @@ const LotteryAbilityItem: React.FC<LotteryAbilityItemProps> = ({
     });
   };
 
-  const showtooltip = true;
   let className = 'BrightHover';
 
   if (pickedAbilityName === name) {
@@ -70,12 +87,13 @@ const LotteryAbilityItem: React.FC<LotteryAbilityItemProps> = ({
   }
 
   return (
-    <Panel style={itemStyle} onactivate={handleClick}>
-      <DOTAAbilityImage
-        abilityname={name}
-        style={imageStyle}
-        showtooltip={showtooltip}
-        className={className}
+    <Panel style={{ ...itemStyle, ...imageStyle }} className={className} onactivate={handleClick}>
+      <DOTAAbilityImage abilityname={name} style={iconStyle} showtooltip={true} />
+      <Image
+        ref={image}
+        hittest={false}
+        style={{ ...iconStyle, opacity: showDotaIcons && dotaIconLoaded ? '1' : '0' }}
+        on-ui-ImageLoaded={() => setDotaIconLoaded(true)}
       />
     </Panel>
   );

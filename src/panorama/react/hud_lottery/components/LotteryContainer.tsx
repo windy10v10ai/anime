@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import LotteryRow from './LotteryRow';
 
 interface ContentPanelProps {
@@ -25,6 +25,7 @@ const titleStyle: Partial<VCSSStyleDeclaration> = {
 };
 
 const LotteryContainer: React.FC<ContentPanelProps> = ({ isCollapsed, onOpenMember }) => {
+  const [showDotaIcons, setShowDotaIcons] = useState(false);
   const containerStyle: Partial<VCSSStyleDeclaration> = {
     // 位置
     marginTop: '120px',
@@ -42,14 +43,34 @@ const LotteryContainer: React.FC<ContentPanelProps> = ({ isCollapsed, onOpenMemb
 
   return (
     <Panel style={containerStyle} className="content-container">
-      <Panel style={rowStyle}>
+      <Panel className="ability-lottery-header">
         <Label style={titleStyle} text={$.Localize('#lottery_active_ability_title')} />
-        <LotteryRow type="abilityActive" onOpenMember={onOpenMember} />
+        <Button
+          className={`ability-lottery-icon-mode${showDotaIcons ? ' is-dota' : ''}`}
+          onactivate={() => setShowDotaIcons((current) => !current)}
+        >
+          <Label text={showDotaIcons ? 'DOTA' : 'ANIME'} />
+        </Button>
+      </Panel>
+      <Panel style={rowStyle}>
+        <LotteryRow
+          type="abilityActive"
+          onOpenMember={onOpenMember}
+          showDotaIcons={showDotaIcons}
+        />
       </Panel>
       <Panel style={rowStyle}>
         <Label style={titleStyle} text={$.Localize('#lottery_passive_ability_title')} />
-        <LotteryRow type="abilityPassive" onOpenMember={onOpenMember} />
-        <LotteryRow type="abilityPassive2" onOpenMember={onOpenMember} />
+        <LotteryRow
+          type="abilityPassive"
+          onOpenMember={onOpenMember}
+          showDotaIcons={showDotaIcons}
+        />
+        <LotteryRow
+          type="abilityPassive2"
+          onOpenMember={onOpenMember}
+          showDotaIcons={showDotaIcons}
+        />
       </Panel>
     </Panel>
   );
