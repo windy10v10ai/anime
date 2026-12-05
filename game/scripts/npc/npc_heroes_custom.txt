@@ -2152,6 +2152,8 @@
 	}
 	"npc_dota_hero_skeleton_king"
 	{
+		"override_hero"	"npc_dota_hero_skeleton_king"
+		"LoadoutScale"	"0.82"
 		"Ability2"		"skeleton_king_spectral_blade"	// 替换骷髅兵
 
 		"Ability15"		"special_bonus_unique_wraith_king_3"						// 替换骷髅兵天赋
@@ -2760,5 +2762,10 @@
 		"ItemSlots"		{}
 		"ModelScale"		"1"
 		"LoadoutScale"		"1.2"
+	}
+	"npc_dota_hero_primal_beast"
+	{
+		"override_hero"	"npc_dota_hero_primal_beast"
+		"LoadoutScale"	"0.90"
 	}
 }
