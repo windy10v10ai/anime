@@ -4331,6 +4331,11 @@
 			}
 		}
 	}
+	// 树木连掷
+	"tiny_tree_channel"
+	{
+		"AbilityTextureName"			"custom/windyanime/tiny_tree_channel"
+	}
 	// 长大
 	"tiny_grow"
 	{

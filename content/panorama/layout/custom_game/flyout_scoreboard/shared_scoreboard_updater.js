@@ -19,6 +19,7 @@ var imagefile = {
   npc_dota_hero_chaos_knight: 'file://{images}/heroes/npc_dota_hero_chaos_knight_custom.png',
   npc_dota_hero_clinkz: 'file://{images}/heroes/npc_dota_hero_clinkz_custom.png',
   npc_dota_hero_crystal_maiden: 'file://{images}/heroes/npc_dota_hero_crystal_maiden_custom.png',
+  npc_dota_hero_dazzle: 'file://{images}/heroes/npc_dota_hero_dazzle_custom.png',
   npc_dota_hero_death_prophet: 'file://{images}/heroes/npc_dota_hero_death_prophet_custom.png',
   npc_dota_hero_disruptor: 'file://{images}/heroes/npc_dota_hero_disruptor_custom.png',
   npc_dota_hero_doom_bringer: 'file://{images}/heroes/npc_dota_hero_doom_bringer_custom.png',
@@ -37,6 +38,7 @@ var imagefile = {
   npc_dota_hero_kez: 'file://{images}/heroes/npc_dota_hero_kez_custom.png',
   npc_dota_hero_kunkka: 'file://{images}/heroes/npc_dota_hero_kunkka_custom.png',
   npc_dota_hero_leshrac: 'file://{images}/heroes/npc_dota_hero_leshrac_custom.png',
+  npc_dota_hero_lich: 'file://{images}/heroes/npc_dota_hero_lich_custom.png',
   npc_dota_hero_life_stealer: 'file://{images}/heroes/npc_dota_hero_life_stealer_custom.png',
   npc_dota_hero_lina: 'file://{images}/heroes/npc_dota_hero_lina_custom.png',
   npc_dota_hero_lion: 'file://{images}/heroes/npc_dota_hero_lion_custom.png',
@@ -87,6 +89,7 @@ var imagefile = {
   npc_dota_hero_windrunner: 'file://{images}/heroes/npc_dota_hero_windrunner_custom.png',
   npc_dota_hero_wisp: 'file://{images}/heroes/npc_dota_hero_wisp_custom.png',
   npc_dota_hero_witch_doctor: 'file://{images}/heroes/npc_dota_hero_witch_doctor_custom.png',
+  npc_dota_hero_zuus: 'file://{images}/heroes/npc_dota_hero_zuus_custom.png',
 };
 
 //=============================================================================

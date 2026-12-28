@@ -27,7 +27,7 @@
 - 素材：动漫模型、材质、音效、头像视频（`game/panorama/videos/heroes/`）、技能图标（`spellicons/custom/windyanime/`）
 - 技能抽奖浮窗提供 `ANIME` / `DOTA` 图标切换。同步奖池或替换技能图标时，核对 `src/panorama/react/hud_lottery/dota-icons.ts` 中受动漫图覆盖的技能与原版图路径
 - 加载界面互跳按钮：二次元版显示「10v10AI 原版」，指向 `2307479570`
-- `.gitignore`：粒子编译产物 `*.vpcf_c` 不进仓库，只有没有源文件的几个成品单独放行
+- `.gitignore`：粒子编译产物 `*.vpcf_c` 有源文件的不进仓库，由 Tools 编译。没有源文件的成品必须跟踪（丢了无法重新编译），新增时用 `git add -f`
 - 图片编译产物 `game/panorama/images/**/*.vtex_c`：没有源图的二次元版成品继续跟踪，新增时用 `git add -f`。有源图的在 `images.xml` 登记，由 Tools 编译
 - `AGENTS.md` 多一行 `online-hero-assets`；`.claude/CLAUDE.md` 与 `AGENTS.md` 末尾各多一行指向本文件，同步时保留
 
