@@ -12840,8 +12840,8 @@
 	"zuus_arc_lightning"
 	{
 		"MaxLevel"						"5"
+		"AbilityTextureName"			"custom/windyanime/zuus_arc_lightning1"
 		"AbilityValues"
-		"AbilityTextureName"            "custom/windyanime/zuus_arc_lightning1"
 		{
 			"AbilityManaCost"
 			{
