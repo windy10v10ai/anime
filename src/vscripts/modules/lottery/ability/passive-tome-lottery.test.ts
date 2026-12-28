@@ -24,14 +24,15 @@ global.CustomNetTables = {
   GetTableValue: jest.fn((table: string, key: string) => netTable[table]?.[key]),
 };
 
+const forgottenAbility = { GetLevel: () => 3 };
 const mockModifier = {
-  GetAbility: jest.fn((): { GetAbilityName: () => string } => ({
-    GetAbilityName: () => 'forgotten_ability',
-  })),
+  IsNull: () => false,
+  GetAbility: jest.fn((): object => ({})),
   Destroy: jest.fn(),
 };
 const mockOtherModifier = {
-  GetAbility: jest.fn(() => ({ GetAbilityName: () => 'other_ability' })),
+  IsNull: () => false,
+  GetAbility: jest.fn(() => ({})),
   Destroy: jest.fn(),
 };
 let heroAbilityPoints = 0;
@@ -40,9 +41,9 @@ const mockHero = {
   GetAbilityCount: jest.fn(() => 0),
   GetAbilityByIndex: jest.fn(() => undefined),
   GetPlayerOwnerID: jest.fn(() => 3),
-  FindAbilityByName: jest.fn((_name: string) => ({ GetLevel: () => 3 })),
+  FindAbilityByName: jest.fn((): any => undefined),
   FindAllModifiers: jest.fn(() => [mockModifier, mockOtherModifier]),
-  RemoveAbility: jest.fn(),
+  RemoveAbilityByHandle: jest.fn(),
   GetAbilityPoints: jest.fn(() => heroAbilityPoints),
   SetAbilityPoints: jest.fn((points: number) => {
     heroAbilityPoints = points;
@@ -82,7 +83,7 @@ describe('PassiveTomeLottery', () => {
   beforeEach(() => {
     for (const k of Object.keys(netTable)) delete netTable[k];
     mockHero.AddAbility.mockClear();
-    mockHero.RemoveAbility.mockClear();
+    mockHero.RemoveAbilityByHandle.mockClear();
     mockModifier.Destroy.mockClear();
     mockOtherModifier.Destroy.mockClear();
     mockDeductUseableMemberPoint.mockClear();
@@ -141,8 +142,11 @@ describe('PassiveTomeLottery', () => {
     });
 
     it('候选无重复', () => {
-      // 落到含多个技能的档，去重逻辑才有验证意义
-      global.RandomInt = jest.fn(() => 50);
+      // 落到含多个技能的档，去重逻辑才有验证意义，档内依次挑第 0、1、2… 个
+      let pick = 0;
+      global.RandomInt = jest.fn((min: number, max: number) =>
+        min === 0 ? pick++ % (max + 1) : 50,
+      );
       lottery.onTriggered(mockHero as any);
       const entry = netTable['lottery_passive_tome']['3'] as { candidates: { name: string }[] };
       const names = entry.candidates.map((c) => c.name);
@@ -259,15 +263,15 @@ describe('PassiveTomeLottery', () => {
 
     it('遗忘：销毁该技能的 modifier、移除技能、退还技能点与使用次数、消耗书', () => {
       const name = pickFirst();
-      mockHero.FindAbilityByName.mockReturnValueOnce({ GetLevel: () => 3 });
-      mockModifier.GetAbility.mockReturnValue({ GetAbilityName: () => name });
+      mockHero.FindAbilityByName.mockReturnValueOnce(forgottenAbility);
+      mockModifier.GetAbility.mockReturnValue(forgottenAbility);
       const item = mockItem();
       lottery.openForget(mockHero as any, item as any);
       lottery.forgetAbility(3 as PlayerID, name);
 
       expect(mockModifier.Destroy).toHaveBeenCalled();
       expect(mockOtherModifier.Destroy).not.toHaveBeenCalled();
-      expect(mockHero.RemoveAbility).toHaveBeenCalledWith(name);
+      expect(mockHero.RemoveAbilityByHandle).toHaveBeenCalledWith(forgottenAbility);
       expect(heroAbilityPoints).toBe(3);
       expect(lottery.isUsageLimitReached(3 as PlayerID)).toBe(false);
       expect(item.SpendCharge).toHaveBeenCalled();
@@ -292,14 +296,14 @@ describe('PassiveTomeLottery', () => {
       lottery.openForget(mockHero as any, item as any);
       lottery.forgetAbility(3 as PlayerID, 'lottery_start_passive');
 
-      expect(mockHero.RemoveAbility).not.toHaveBeenCalled();
+      expect(mockHero.RemoveAbilityByHandle).not.toHaveBeenCalled();
       expect(item.SpendCharge).not.toHaveBeenCalled();
     });
 
     it('窗口没打开时拒绝', () => {
       const name = pickFirst();
       lottery.forgetAbility(3 as PlayerID, name);
-      expect(mockHero.RemoveAbility).not.toHaveBeenCalled();
+      expect(mockHero.RemoveAbilityByHandle).not.toHaveBeenCalled();
     });
 
     it('取消不消耗书，技能保留', () => {

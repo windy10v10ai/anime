@@ -16,8 +16,7 @@ TSTL 编译为 Lua，输出到 `game/scripts/vscripts/`。跨层契约见 `src/C
 
   只有原版和 KV 都表达不了的逻辑才写 Lua modifier，常驻在大量单位上的（每个英雄、每座建筑都挂的）尤其要避免
 
-  原版**物品** modifier（`modifier_item_*`，常见于把原版物品当合成材料、在 `OnCreated` 里 `AddNewModifier`）不在此列：它带上该物品的全部被动逻辑，有的在每次伤害结算里很贵（`modifier_item_eternal_shroud`、`modifier_item_devastator` 单个实例比空 Lua modifier 贵十倍以上，实测见 issue #2468）。只想要属性时用 KV `Properties`，要挂整件原版物品 modifier 先按 `.claude/skills/dota-live-test/references/perf-bench.md` 测。挂原版 modifier 的物品本身用 `item_datadriven`：`item_lua` 物品挂上后持有者挨打明显变贵（见 `custom-item` skill「选模式」）。原版吞噬类 modifier 不能直接 `AddNewModifier`：`modifier_item_moon_shard_consumed` 以自制物品或临时创建的原版银月为 ability 都能挂上但属性全为 0（已实测）。要借原版吞噬效果时把原版物品 `AddItem` 进背包，用 `hero:CastAbilityOnTarget(target, item, playerId)`（参数顺序以 TS 声明为准）让它走自己的施放，Lua 里原版物品没有 `SetCursorCastTarget` / `OnSpellStart`，施放是异步的，物品下一帧才吃完，清理要放定时器里，参考 `items/item_loot_bundle.lua` 的 `ConsumeItem`。代码生成物品后要等约 0.1 秒再施放：同一帧生成又吃掉的物品还没同步到客户端，吃出的 buff 加成生效但状态栏不显示图标（已实测，急速之翼复现，扣层数的真·银月不受影响）。原版银月放在背包里也给被动攻速，验证吞噬看 modifier 在不在，不只看攻速
-- **优化存量物品卡顿先分别测原版部件和自制 Lua 部分的开销**（测法见 `dota-live-test` skill 的 `references/perf-bench.md`）：开销在自制部分就做功能不变的改写；在原版部件或机制本身时，优先出方案调整物品功能、配方或换新物品，交用户拍板，不为保持功能完全不变去硬改
+  原版物品 modifier（`modifier_item_*`）的开销、吞噬类效果怎么借，见 `.claude/references/vanilla-modifiers.md`「原版物品 modifier 与吞噬类效果」。优化存量物品卡顿见 `dota-live-test` 的 `references/perf-bench.md`「优化存量物品卡顿」
 - 扩展 `utils/dota_ts_adapter.ts` 的 `BaseModifier` / `BaseAbility` / `BaseItem`，用 `@registerModifier()` / `@registerAbility()` 注册
 - **modifier 类名用 snake_case**：不传 name 时类名就是注册到 Lua 的 modifier 名，与 Dota 原生命名一致（如 `modifier_fountain_anti_camp_watcher`）。类声明上方加 `// eslint-disable-next-line @typescript-eslint/naming-convention`。存量 PascalCase AI modifier（`BotBaseAIModifier` 等）是历史遗留
 - **引用自己定义的 modifier/ability 名写 `SomeModifierClass.name`**，与类名同步；引擎原生 hardcoded modifier（如 `modifier_black_king_bar_immune`）没有本地类，写字符串字面量
@@ -27,12 +26,14 @@ TSTL 编译为 Lua，输出到 `game/scripts/vscripts/`。跨层契约见 `src/C
 - **判断目标能否被施加负面效果用 `IsDebuffImmune()`**：开着 BKB 的单位 `IsMagicImmune()` 返回 false（已实测）。`AddNewModifier` 不检查免疫，减益照样挂上，但引擎会屏蔽其中的状态（变羊、沉默）与减魔抗
 - **负面状态时长先过 `utils/damage-calculation.ts` 的 `calculateStatusResistedDuration(duration, target)`**：`AddNewModifier` 不按目标状态抗性缩短 `duration`（已实测），原版 modifier 同样适用。给友方或自己的增益不折算
 - **永久增减属性用 `ModifyStrength` / `ModifyAgility` / `ModifyIntellect` 改基础值**（负数即减，自行兜底下限）：一次生效、零持续开销（参考 `game/scripts/vscripts/items/item_tome_of_luoshu.lua`）。声明 `MODIFIER_PROPERTY_STATS_*_BONUS` 的自定义 modifier 每次重算属性都要回调 Lua，还得 `SetHasCustomTransmitterData` 同步才能在 tooltip 显示。要 buff 图标时另挂一个不声明属性回调的纯显示 modifier，数值放 stack count
-- **全局事件走共享分发**：受伤（有按攻击者、按受害者两条通道，共用一个监听，要看「谁挨了打」用 `RegisterDamageByVictim`）、普攻命中（按攻击者）、单位被加 modifier 三类监听经 `modules/modifier-event/modifier-event-hub.ts` 的 `ModifierEventHub` 按单位登记，不在自己的 modifier 里声明 `MODIFIER_EVENT_ON_TAKEDAMAGE` / `ON_ATTACK_LANDED` / `ON_MODIFIER_ADDED`：引擎对全场每次事件都回调一次每个声明者，只要有一个就有固定开销。伤害通道入口统一跳过伤害 < 20 的事件（持续伤害零碎小跳），新处理不必自己再过滤。吸血与法术吸血用 `modules/lifesteal/` 的 `Lifesteal.Set(unit, modifier, 普攻%, 法术%)` / `Remove` 登记百分比，不另写回血处理
+- **全局事件走共享分发**：受伤（有按攻击者、按受害者两条通道，共用一个监听，要看「谁挨了打」用 `RegisterDamageByVictim`）、普攻命中（按攻击者、按被攻击者，共用一个监听）、单位被加 modifier 三类监听经 `modules/modifier-event/modifier-event-hub.ts` 的 `ModifierEventHub` 按单位登记，不在自己的 modifier 里声明 `MODIFIER_EVENT_ON_TAKEDAMAGE` / `ON_ATTACK_LANDED` / `ON_MODIFIER_ADDED`：引擎对全场每次事件都回调一次每个声明者，只要有一个就有固定开销。伤害通道入口统一跳过伤害 < 20 的事件（持续伤害零碎小跳），新处理不必自己再过滤。吸血与法术吸血用 `modules/lifesteal/` 的 `Lifesteal.Set(unit, modifier, 普攻%, 法术%)` / `Remove` 登记百分比，不另写回血处理
+- **耗蓝减免用 `MANACOST_PERCENTAGE_STACKING`**（`GetModifierPercentageManacostStacking`，时光宝石同款）：普通版 `MANACOST_PERCENTAGE` 实测不生效。`GetManaCost(-1)` 不反映减免，判断蓝够不够用 `IsOwnersManaEnough()`
 - KV 数值块叫 `AbilityValues`（`AbilitySpecial` 已废弃），变量名与注释写 `abilityValue` / `rangeFromAbilityValue`；引擎 API `GetSpecialValueFor` 照常调用
 - 开发期间在 VConsole 用 `script_reload` 热重载
 
 ## TSTL 陷阱
 
+- **长数组字面量里不用展开**：带展开的数组字面量编成一次把全部元素当参数的函数调用，约 200 个以上就超出 Lua 寄存器上限，游戏里 `require` 报 `function or expression too complex`，整个模块和依赖它的技能都加载失败，`tstl` 和 jest 都不报。长名单写成不带展开的字面量，再用循环 `add` 合并其他来源
 - **对象 spread 的每个参数都要有值**：`{ ...maybeUndefined }` 编成 `__TS__ObjectAssign`，内部 `pairs(nil)` 运行时报 `bad argument #1 to 'pairs'`，jest 测不出。用显式 if 赋值，或 `?? {}` 兜底再 spread
 - **枚举用 normalized 成员名**：`UnitFilterResult.FAIL_CUSTOM`，不带 `UF_` / `DOTA_` 前缀，TSTL 会内联回 Lua 原生名
 - **引擎枚举只在函数体内求值**：normalized 枚举编译成 Lua 全局名，模块顶层的 `const FLAGS = DamageFlag.A + DamageFlag.B` 在 `require` 阶段读全局，某个全局不存在时整个模块加载失败，文件里所有 `@registerAbility` / `@registerModifier` 都不执行。症状是技能和 modifier 图标集体消失、没有崩溃弹窗，容易误判成图标问题

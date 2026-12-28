@@ -95,8 +95,9 @@ class EventChannel<TEvent> {
   }
 }
 
-// 受伤的两条通道共用一个监听。放在类外：静态字段互相引用时类还没赋值完，编译后会取到 nil
+// 受伤、普攻命中各自的两条通道共用一个监听。放在类外：静态字段互相引用时类还没赋值完，编译后会取到 nil
 const damageListener = new SharedListener(DAMAGE_LISTENER_MODIFIER);
+const attackLandedListener = new SharedListener(ATTACK_LANDED_LISTENER_MODIFIER);
 
 // 高频低伤的持续伤害每跳都会进来，小伤害对各处理都没有意义，查表前先挡掉
 function acceptDamage(this: void, event: ModifierInstanceEvent): boolean {
@@ -117,8 +118,13 @@ export class ModifierEventHub {
   );
 
   private static readonly attackLandedByAttacker = new EventChannel<ModifierAttackEvent>(
-    new SharedListener(ATTACK_LANDED_LISTENER_MODIFIER),
+    attackLandedListener,
     (event) => event.attacker,
+  );
+
+  private static readonly attackLandedByTarget = new EventChannel<ModifierAttackEvent>(
+    attackLandedListener,
+    (event) => event.target,
   );
 
   private static readonly modifierAddedByUnit = new EventChannel<ModifierAddedEvent>(
@@ -175,8 +181,22 @@ export class ModifierEventHub {
     this.attackLandedByAttacker.Unregister(attacker, owner);
   }
 
+  /** 登记单位被普攻命中时的处理 */
+  static RegisterAttackLandedByTarget(
+    target: CDOTA_BaseNPC,
+    owner: object,
+    handler: Handler<ModifierAttackEvent>,
+  ): void {
+    this.attackLandedByTarget.Register(target, owner, handler);
+  }
+
+  static UnregisterAttackLandedByTarget(target: CDOTA_BaseNPC, owner: object): void {
+    this.attackLandedByTarget.Unregister(target, owner);
+  }
+
   static DispatchAttackLanded(event: ModifierAttackEvent): void {
     this.attackLandedByAttacker.Dispatch(event);
+    this.attackLandedByTarget.Dispatch(event);
   }
 
   /** 登记单位身上被加 modifier 时的处理 */
@@ -216,6 +236,26 @@ _G.ModifierEventRegisterDamageByAttacker = (attacker, owner, handler) =>
   ModifierEventHub.RegisterDamageByAttacker(attacker, owner, handler);
 _G.ModifierEventUnregisterDamageByAttacker = (attacker, owner) =>
   ModifierEventHub.UnregisterDamageByAttacker(attacker, owner);
+
+declare global {
+  /** 供 Lua 物品登记攻击者普攻命中时的处理 */
+  function ModifierEventRegisterAttackLandedByAttacker(
+    this: void,
+    attacker: CDOTA_BaseNPC,
+    owner: object,
+    handler: (this: void, event: ModifierAttackEvent) => void,
+  ): void;
+  function ModifierEventUnregisterAttackLandedByAttacker(
+    this: void,
+    attacker: CDOTA_BaseNPC,
+    owner: object,
+  ): void;
+}
+
+_G.ModifierEventRegisterAttackLandedByAttacker = (attacker, owner, handler) =>
+  ModifierEventHub.RegisterAttackLandedByAttacker(attacker, owner, handler);
+_G.ModifierEventUnregisterAttackLandedByAttacker = (attacker, owner) =>
+  ModifierEventHub.UnregisterAttackLandedByAttacker(attacker, owner);
 
 declare global {
   /** 供 Lua 物品登记单位被加 modifier 时的处理 */

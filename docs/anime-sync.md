@@ -27,7 +27,8 @@
 - 素材：动漫模型、材质、音效、头像视频（`game/panorama/videos/heroes/`）、技能图标（`spellicons/custom/windyanime/`）
 - 技能抽奖浮窗提供 `ANIME` / `DOTA` 图标切换。同步奖池或替换技能图标时，核对 `src/panorama/react/hud_lottery/dota-icons.ts` 中受动漫图覆盖的技能与原版图路径
 - 加载界面互跳按钮：二次元版显示「10v10AI 原版」，指向 `2307479570`
-- `.gitignore`：粒子编译产物 `*.vpcf_c` 不进仓库，只有没有源文件的几个成品单独放行
+- `.gitignore`：粒子编译产物 `*.vpcf_c` 有源文件的不进仓库，由 Tools 编译。没有源文件的成品必须跟踪（丢了无法重新编译），新增时用 `git add -f`
+- 图片编译产物 `game/panorama/images/**/*.vtex_c`：没有源图的二次元版成品继续跟踪，新增时用 `git add -f`。有源图的在 `images.xml` 登记，由 Tools 编译
 - `AGENTS.md` 多一行 `online-hero-assets`；`.claude/CLAUDE.md` 与 `AGENTS.md` 末尾各多一行指向本文件，同步时保留
 
 ## 同步流程
@@ -42,6 +43,8 @@
 
 - `src/vscripts/api/api-client.local.ts`：仓库里放原版的空占位，本地用与原版同一把 key 并设 `skip-worktree`；原版轮替 key 时同步复制一份过来，二次元版也要在下次轮替前发一次版
 - 离线玩家数据 `game/scripts/kv/`（不进仓库）：从原版复制，原版导出后会顺手复制
+- 发布前补齐编译产物：发布包取自本机 `game/`，合并或换机器后常缺几千个 `*.vpcf_c`，缺了线上就丢特效。把 `content/` 里没有对应编译产物的源文件路径写成清单，用 `resourcecompiler.exe -nop4 -filelist <清单>` 编译（6300 个约 2 分钟）。`custom_ui_manifest.xml` 命令行编译会报缺 `dotastyles.css`，启动一次 Tools 即可编译
+- 没有源文件的 `*.vpcf_c` 若与官方特效同路径，不要跟踪：旧版本会盖住官方特效，在 Tools 里加载失败
 - 发布：用 Workshop Tools 以 `-addon windyanime` 上传到 `3788870952`；原版测试服 `2636824668` 有原版开发者在用，不借用
 
 ## 更新日志
