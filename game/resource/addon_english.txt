@@ -57,8 +57,8 @@
 		"respawn_time_percentage_0"						"Instant (Game crash prone)"
 
 		"fixed_ability_none"							"None"
-		"fixed_ability_ability_trigger_on_spell_reflect_name"	"Butterfly Effect - Green"
-		"fixed_ability_ability_charge_damage_name"			"Butterfly Effect - Cyan"
+		"fixed_ability_ability_trigger_on_spell_reflect_name"	"Butterfly Effect: Green"
+		"fixed_ability_ability_charge_damage_name"			"Butterfly Effect: Cyan"
 
 		// 难度选择
 		"game_difficulty_choice"		"Choose a difficulty:"
@@ -105,10 +105,42 @@
 		"website_local_host_notice"		"Manage attributes and awakening on the website, then click Refresh to apply."
 		"website_local_host_notice_offline"		"Manage attributes and awakening on the website. Changes apply after the next map update."
 		"website_open_button"				"Open Website"
-		"website_open_property_button"		"Open Website"
 		"website_open_awaken_button"		"Awaken on Website"
-		"check_in_button_tooltip"			"6th Anniversary Check-in Event<br>Check in on the website every day in December for rewards"
+		"check_in_button_tooltip"			"6th Anniversary Check-in Event<br>Check in every day in December for rewards"
 		"player_info_refresh"				"Refresh"
+
+		// 游戏内签到
+		"check_in_title"							"6th Anniversary Check-in Event"
+		"check_in_subtitle"						"Thanks for being with us"
+		"check_in_daily_button_tooltip"		"Daily Check-in<br>Check in every day for rewards"
+		"check_in_daily_title"				"Daily Check-in"
+		"check_in_daily_subtitle"			"Check in every day and earn points"
+		"check_in_total_caption"					"Days checked in"
+		"check_in_refresh"						"Resets every day at 00:00 UTC"
+		"check_in_today"							"Today"
+		"check_in_today_reward"					"Today's reward"
+		"check_in_rare"							"Rare"
+		"check_in_unit_season"					"Battle Points"
+		"check_in_unit_member"					"Member Points"
+		"check_in_plaque_tap"						"Click today's card to check in"
+		"check_in_plaque_today_prize"				"Check in today to get <font color='#f0c96a'>{prize}</font>"
+		"check_in_plaque_next"					"Days left to claim <font color='#f0c96a'>{prize}</font>: <b>{days}</b>"
+		"check_in_prize_member"					"{days}-day membership"
+		"check_in_prize_member_short"				"{days}d Member"
+		"check_in_prize_voucher"					"Reset Voucher"
+		"check_in_prize_voucher_short"			"Voucher"
+		"check_in_prize_season"					"{amount} Battle Points"
+		"check_in_prize_season_short"				"{amount} BP"
+		"check_in_tip_season"						"Check-in #{n}: got {amount} Battle Points"
+		"check_in_tip_member"						"Check-in #{n}: got {amount} Member Points"
+		"check_in_tip_prize_done"					"Check-in #{n}: claimed {prize}"
+		"check_in_tip_prize_locked"				"Check in {n} days in total to claim {prize}"
+		"check_in_checking"						"Checking in..."
+		"check_in_failed"							"Check-in didn't go through. Please try again."
+		"check_in_complete"						"All check-ins done this month"
+		"check_in_loading"						"Loading data…"
+		"check_in_load_failed"					"Couldn't load the data"
+		"check_in_go_website"						"Check in on the website"
 
 		// 相关链接
 		"original_version_button"		"10v10AI Original"
@@ -212,70 +244,8 @@
 		//			数据面板 Data Panel
 		//
 		///////////////////////////////////////////////////
-		"data_panel_button"				"Home"
 		"data_panel_member_point"		"Member Points (Usable/Total)"
 		"data_panel_season_point"		"Battle Points (Usable/Total)"
-		"data_panel_property_point"		"Attribute Points (Usable/Total)"
-		"data_panel_point_total_prefix"	"Total"
-		"data_panel_season_point_tooltip"	"<font color='#9B5DE0'>Total Battle Points: {total}</font>, determines Battle Level and attribute points. Only ever goes up — spending never lowers it."
-		"data_panel_member_point_tooltip"	"<font color='#FFD700'>Total Member Points: {total}</font>, determines Member Level and attribute points. Only ever goes up — spending never lowers it."
-
-		"data_panel_data_button"		"Data"
-		"data_panel_property_button"	"Attributes"
-		"data_panel_property_list"		"Add"
-		"data_panel_property_reset"		"Reset"
-
-		"data_panel_season_level"		"Battle Level"
-		"data_panel_season_level_tooltip"		"Level up with <font color='#9B5DE0'>total Battle Points</font>. Each level grants 1 attribute point.<br>Use these points to upgrade hero attributes in the <font color='#FFD700'>ATTRIBUTE</font> panel.<br>The required points increase by <font color='#FFD700'>100</font> for each level up."
-		"data_panel_member_level"		"Member Level"
-		"data_panel_member_level_tooltip"		"Level up with <font color='#FFD700'>total Member Points</font>. Each level grants 1 attribute point.<br>Use these points to upgrade hero attributes in the <font color='#FFD700'>ATTRIBUTE</font> panel.<br>The required points increase by <font color='#FFD700'>50</font> for each level up."
-		"data_panel_level_progress"		"Level Progress"
-		"data_panel_link_rule"			"Points and Attribute Rule"
-
-		"reset_property_use_season_point"		"Reset for 2000 usable Battle Points<br>(level unaffected)"
-		"reset_property_use_member_point"		"Reset for 1000 usable Member Points<br>(level unaffected)"
-
-		"data_panel_player_property_label"		"Spend Attribute Points to upgrade your hero. Upgrades are permanent and persist between games."
-		"data_panel_player_property_label_2"		"Points cannot be spent on locally hosted games. Please play on a dedicated server to spend points."
-		"data_panel_player_property_label_3"		"One level of the attribute will take effect every 2 hero levels, unless otherwise noted."
-		"data_panel_player_property_label_3_tooltip"		"Hero will gain effects progressively at levels 2, 4, 6, 8, 10, 12, 14, and 16, up to the maximum upgrade level unlocked.<br>For example, if you added 2 levels into Cast Range at +50, all heroes you play will gain +25 cast range at level 2, then +50 cast range at level 4.<br>Some attributes are exceptions."
-
-		"data_panel_player_property_cooldown_percentage"		"Cooldown (%)"
-		"data_panel_player_property_cast_range_bonus_stacking"	"Cast Range"
-		"data_panel_player_property_aoe_bonus_constant_stacking"	"AOE Bonus"
-		"data_panel_player_property_spell_amplify_percentage"	"Spell Damage (%)"
-		"data_panel_player_property_status_resistance_stacking"	"Status Resistance (%)"
-		"data_panel_player_property_evasion_constant"			"Evasion (%)"
-		"data_panel_player_property_magical_resistance_bonus"	"Magic Resistance (%)"
-		"data_panel_player_property_incoming_damage_percentage"	"Damage Reduction (%)"
-		"data_panel_player_property_attack_range_bonus"			"Attack Range (Ranged Only)"
-		"data_panel_player_property_physical_armor_bonus"		"Physical Armor"
-		"data_panel_player_property_preattack_bonus_damage"		"Attack Damage"
-		"data_panel_player_property_attackspeed_bonus_constant"	"Attack Speed"
-		"data_panel_player_property_stats_strength_bonus"		"Strength"
-		"data_panel_player_property_stats_agility_bonus"		"Agility"
-		"data_panel_player_property_stats_intellect_bonus"		"Intelligence"
-		"data_panel_player_property_health_regen_percentage"	"Max Health Regen (%)"
-		"data_panel_player_property_mana_regen_total_percentage"	"Max Mana Regen (%)"
-		"data_panel_player_property_lifesteal"					"Lifesteal (%)"
-		"data_panel_player_property_spell_lifesteal"			"Spell Lifesteal (%)"
-		"data_panel_player_property_movespeed_bonus_constant"	"Movement Speed"
-		"data_panel_player_property_ignore_movespeed_limit"		"Unlimited Movement Speed"
-		"data_panel_player_property_cannot_miss"				"True Strike"
-		"data_panel_player_property_flying"						"Flying Status"
-		"data_panel_player_property_slow_immune"				"Slow Immunity"
-		"data_panel_player_property_skill_points_bonus"			"Bonus Skill Points"
-		"data_panel_player_property_bonus_vision"				"Bonus Vision"
-
-		"data_panel_player_property_tooltip"					"This effect progressively activates every 2 hero levels, up to the maximum upgraded level."
-		"data_panel_player_property_skill_points_bonus_tooltip"	"This effect progressively activates every 4 hero levels, up to the maximum upgraded level."
-		"data_panel_player_property_except_tooltip"				"This effect is active immediately at level 1 to its maximum upgraded level."
-
-		"data_panel_player_property_value"				"Value"
-		"data_panel_player_property_level"				"Level"
-		"data_panel_player_property_level_up"			"LV Up 1"
-		"data_panel_player_property_level_up_X"			"LV Up with X Points"
-		"data_panel_player_property_level_up_to_X"		"LV to X"
 
 		///////////////////////////////////////////////////
 		//
@@ -353,6 +323,63 @@
 		"profile_point_member_tooltip"		"Usable Member Points: spend on permanent hero awakening, lottery refresh, and more.<br>Total Member Points: determines Member Level and attribute points. Only ever goes up — spending never lowers it."
 		"profile_point_useable_prefix"		"Usable"
 		"profile_point_total_fmt"			"/ Total {n}"
+
+		// 属性 Tab
+		"profile_tab_attributes"					"Attributes"
+		"profile_attr_usable"					"Usable attribute points"
+		"profile_attr_total_fmt"					"of {n}"
+		"profile_attr_hint_left_title"				"Points left to spend"
+		"profile_attr_hint_left_desc"				"Spend them on the website, then click Refresh"
+		"profile_attr_hint_done_title"				"All points spent"
+		"profile_attr_hint_done_desc"				"You get more points as your Battle Level or Member Level goes up"
+		"profile_attr_updated"					"Updated"
+		"profile_attr_website_button"				"Spend on Website"
+		"profile_attr_group_instant_title"			"Active from hero level 1"
+		"profile_attr_group_instant_hint"			"No hero level needed: the full value applies as soon as the game starts"
+		"profile_attr_group_scaling_title"			"Unlocks as your hero levels"
+		"profile_attr_group_scaling_hint"			"One level unlocks every 2 hero levels, so these do nothing at hero level 1"
+		"profile_attr_group_skill_title"				"Bonus skill points"
+		"profile_attr_group_skill_hint"				"Unlocks half as fast as everything else: 1 point every 4 hero levels"
+		"profile_attr_max"					"Max"
+		"profile_attr_active"					"Active"
+		"profile_attr_inactive"					"Inactive"
+		"profile_attr_skill_value_fmt"				"+{v}"
+		"profile_attr_property_cooldown_percentage"		"Cooldown"
+		"profile_attr_property_movespeed_bonus_constant"		"Movement speed"
+		"profile_attr_property_bonus_vision"			"Bonus vision"
+		"profile_attr_property_aoe_bonus_constant_stacking"	"AOE bonus"
+		"profile_attr_property_health_regen_percentage"		"Max health regen"
+		"profile_attr_property_mana_regen_total_percentage"	"Max mana regen"
+		"profile_attr_property_ignore_movespeed_limit"		"Unlimited movement speed"
+		"profile_attr_property_cannot_miss"			"True strike"
+		"profile_attr_property_flying"				"Flying status"
+		"profile_attr_property_slow_immune"			"Slow immunity"
+		"profile_attr_property_cast_range_bonus_stacking"	"Cast range"
+		"profile_attr_property_spell_amplify_percentage"		"Spell damage"
+		"profile_attr_property_status_resistance_stacking"	"Status resistance"
+		"profile_attr_property_evasion_constant"			"Evasion"
+		"profile_attr_property_magical_resistance_bonus"		"Magic resistance"
+		"profile_attr_property_incoming_damage_percentage"	"Damage reduction"
+		"profile_attr_property_attack_range_bonus"		"Attack range (ranged only)"
+		"profile_attr_property_physical_armor_bonus"		"Physical armor"
+		"profile_attr_property_preattack_bonus_damage"		"Attack damage"
+		"profile_attr_property_attackspeed_bonus_constant"	"Attack speed"
+		"profile_attr_property_stats_strength_bonus"		"Strength"
+		"profile_attr_property_stats_agility_bonus"		"Agility"
+		"profile_attr_property_stats_intellect_bonus"		"Intelligence"
+		"profile_attr_property_lifesteal"			"Lifesteal"
+		"profile_attr_property_spell_lifesteal"			"Spell lifesteal"
+		"profile_attr_property_skill_points_bonus"		"Bonus skill points"
+
+		// 个人中心 战绩 玩家卡
+		"profile_level_battle"					"Battle Level"
+		"profile_level_member"					"Member Level"
+		"profile_level_remaining_fmt"				"{n} to level {level}"
+		"profile_entry_attributes"				"Attribute Points"
+		"profile_entry_attributes_left_fmt"			"{n} usable, {total} total"
+		"profile_entry_attributes_done"				"All spent"
+		"profile_entry_awaken"					"Hero Awakening"
+		"profile_entry_awaken_fmt"				"{n} awakened, {total} total"
 
 		// 觉醒
 		"awaken_intro_title"				"Awakening Stone"
@@ -476,6 +503,10 @@
 		"member_points_amount_fmt"		"{n} Points"
 		"member_points_save_fmt"		"Save ¥{n}"
 		"member_points_save_usd_fmt"	"Save ${n}"
+
+		// 痛苦魔方倒计时
+		"tormentor_timer_waiting"			"Tormentor spawns in {s:time}"
+		"tormentor_timer_alive"				"Tormentor has spawned"
 
 		// 每日任务
 		"profile_tab_dailytask"			"Tasks"
@@ -1207,81 +1238,86 @@
 
 		// 蝴蝶效应·蓝武（攻击触发）
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills"							"<font color='#0096FF'>Butterfly Effect: Blue</font>"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"<h1><font color='#0096FF'>Passive: Chain Reaction</font></h1>When your attacks land, there is a chance to trigger a random learned active ability. Basic abilities and ultimate abilities trigger independently with pseudo-random distribution. If the ability is not on cooldown, it will enter a brief cooldown after triggering and then restore (Juggernaut's Omnislash restores after 4s separately, other abilities restore after 0.1s). If the ability is on cooldown, it will reset the cooldown."
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_basic_trigger_chance"		"%Probability of triggering one of the basic skills:"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_ultimate_trigger_chance"	"%Probability of triggering one of the ultimate skills:"
-
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note0"						"Does not trigger the following types of abilities:"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note1"						"• Map functional abilities (teleport, capture point, etc.)"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note2"						"• Invisibility abilities"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note3"						"• Toggle abilities and orb effects"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note4"						"• Channeled/continuous cast abilities"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note5"						"• Summoning abilities"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note6"						"• Two-stage abilities and cancel abilities"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note7"						"• Invoker's orbs and fusion abilities"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"When your attack lands, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_cooldown_duration"			"Internal Cooldown:"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note0"						"Triggered abilities hit the enemy you are attacking. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note1"						"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note2"						"Invisibility, teleport, channeled and transformation abilities are never cast."
 
 		// 死亡先知新大招·我！即是虫群！（攻击触发-地穴虫群）
 		"DOTA_Tooltip_ability_death_prophet_swarm_attack"							"I AM THE SWARM!"
 		"DOTA_Tooltip_ability_death_prophet_swarm_attack_Description"				"Passive: Be the Swarm Attacks have a chance to trigger Crypt Swarm with pseudo-random distribution. Cooldown will be restored after triggering."
 		"DOTA_Tooltip_ability_death_prophet_swarm_attack_basic_trigger_chance"		"%Crypt Swarm Trigger Chance:"
-		// 蝴蝶效应·红魔 (施法触发)
-		"DOTA_Tooltip_ability_ability_trigger_on_cast"									"<font color='#FF0000'>Butterfly Effect: Red</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"						"<h1><font color='#FF0000'>Passive: Spell Echo</font></h1>When you cast an ability, there is a chance to trigger a random learned active ability. Basic abilities and ultimate abilities trigger independently with pseudo-random distribution. Mutually exclusive with multiple cast. Monkey King model cannot trigger.<br><br>Basic Ability Trigger Chance: %basic_trigger_chance%%%<br>Ultimate Ability Trigger Chance: %ultimate_trigger_chance%%%<br>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"								"Chewing gum, right? Little colorful flag, right? Can't stop, right?"
 
-		"DOTA_Tooltip_modifier_trigger_on_cast"							"Butterfly Effect: Red"
-		"DOTA_Tooltip_modifier_trigger_on_cast_Description"				"Casting abilities has a chance to trigger learned abilities."
+		// 蝴蝶效应·红魔 (施法触发)
+		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Butterfly Effect: Red</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"After you cast an ability, there is a chance to cast another one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Chewing gum, right? Little colorful flag, right? Can't stop, right?"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_cooldown_duration"		"Internal Cooldown:"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Note0"					"Triggered abilities hit the target of the ability you just cast. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Note1"					"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Note2"					"Invisibility, teleport, channeled and transformation abilities are never cast."
+
+		"DOTA_Tooltip_modifier_trigger_on_cast"									"Butterfly Effect: Red"
+		"DOTA_Tooltip_modifier_trigger_on_cast_Description"						"Casting abilities has a chance to trigger learned abilities."
 
 		// 蝴蝶效应·金身 (被攻击触发)
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked"								"<font color='#FFFF00'>Butterfly Effect: Gold</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"					"<h1><font color='#FFFF00'>Passive: Golden Body</font></h1>When attacked, has a chance to trigger learned abilities. Basic abilities and ultimate abilities trigger independently with pseudo-random distribution."
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Lore"							"You're definitely itching for a beating, the harder they hit, the more fired up you get."
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_basic_trigger_chance"			"%Basic Ability Trigger Chance:"
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_ultimate_trigger_chance"		"%Ultimate Ability Trigger Chance:"
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_cooldown_duration"			"Internal Cooldown:"
-
-		"DOTA_Tooltip_modifier_trigger_on_attacked_cooldown"							"Butterfly Effect Cooldown"
-		"DOTA_Tooltip_modifier_trigger_on_attacked_cooldown_Description"				"Butterfly Effect ability is on internal cooldown."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked"							"<font color='#FFFF00'>Butterfly Effect: Gold</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"When attacked, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Lore"						"You're definitely itching for a beating, the harder they hit, the more fired up you get."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_cooldown_duration"		"Internal Cooldown:"
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Note0"					"Triggered abilities hit the enemy attacking you. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Note1"					"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Note2"					"Invisibility, teleport, channeled and transformation abilities are never cast."
 
 		// 蝴蝶效应·橙影（移动触发）
-		"DOTA_Tooltip_ability_ability_trigger_on_move"									"<font color='#FFCC66'>Butterfly Effect: Orange</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"						"<h1><font color='#FFCC66'>Passive: Shadow Step</font></h1>Triggers learned abilities based on the distance moved within a certain time period. The faster you move, the higher the trigger chance."
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Lore"								"I was just out for a run, why did you all start fighting?"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"				"%Base Basic Ability Trigger Chance (at speed 500):"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"			"%Base Ultimate Ability Trigger Chance (at speed 500):"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_check_interval"					"Trigger Interval:"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"							"Triggered abilities automatically select appropriate targets: enemy abilities target the nearest enemy, friendly abilities target self."
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"							"Certain special abilities (such as invisibility, teleportation, channeled abilities, etc.) will not be triggered."
+		"DOTA_Tooltip_ability_ability_trigger_on_move"							"<font color='#FFCC66'>Butterfly Effect: Orange</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"While moving, there is a chance to cast one of your learned abilities for free. The faster you move, the higher the chance. Blinks and dashes count as moving at top speed.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Lore"						"I was just out for a run, why did you all start fighting?"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Base Basic Ability Trigger Chance (at speed 500):"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Base Ultimate Ability Trigger Chance (at speed 500):"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_cooldown_duration"		"Internal Cooldown:"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Triggered abilities target nearby enemy heroes first. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"Invisibility, teleport, channeled and transformation abilities are never cast."
 
 		// 蝴蝶效应·绿莲（指向技能反弹触发）
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect"							"<font color='#90EE90'>Butterfly Effect: Green</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"<h1><font color='#90EE90'>Passive: Lotus</font></h1>When taking damage from targeted spells, has a chance to reflect the damage. Upon successful reflection, has a chance to trigger learned abilities."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"When an enemy targets you with an ability, there is a chance to reflect its damage back in full. After a successful reflect, there is also a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Lore"					"Can't even look at you without wanting to fight?"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_chance"			"%Reflection Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_damage_pct"		"%Reflected Damage Percentage:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_basic_trigger_chance"	"%Basic Ability Trigger Chance after reflection:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance after reflection:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_cooldown_duration"		"Internal Cooldown:"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note0"					"Reflected damage type is the same as the original. Triggered abilities automatically select appropriate targets: enemy abilities target the attacker, friendly abilities target self."
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note1"					"Certain special abilities (such as invisibility, teleportation, channeled abilities, etc.) will not be triggered."
-
-		"DOTA_Tooltip_modifier_trigger_on_spell_reflect_cooldown"						"Spell Reflect Cooldown"
-		"DOTA_Tooltip_modifier_trigger_on_spell_reflect_cooldown_Description"			"Spell reflect ability is on internal cooldown."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note0"					"Triggered abilities hit the enemy who cast on you. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note1"					"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note2"					"Invisibility, teleport, channeled and transformation abilities are never cast."
 
 		// 蝴蝶效应·紫啸（主动释放）
-		"DOTA_Tooltip_ability_ability_trigger_on_active"								"<font color='#A74ABD'>Butterfly Effect: Purple</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"					"<h1><font color='#A74ABD'>Active: Frenzy</font></h1>Unleash a barrage of spells at unprecedented speed on enemies within range at the target location, including all available abilities and items. During the effect, all cooldowns are reduced to 1/5, cast points are removed, channeling states cannot be interrupted, until mana is exhausted, but you cannot move.<br><br>Duration: %duration% seconds"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"							"Hey, I'm telling you, this patient should take it easy next time. Mashed the buttons till they smoked, not a drop of mana left."
-		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"						"Duration:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_search_radius"					"Search Radius:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_auto_cast_interval"				"Cast Interval:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction_pct"				"%Cooldown Reduction:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_time_reduction_pct"		"%Cast Point Reduction:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_bonus_cast_range"				"Bonus Cast Range:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>Butterfly Effect: Purple</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"While active, automatically casts your abilities and offensive items on nearby enemies, with greatly reduced cooldowns and mana costs."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"Hey, I'm telling you, this patient should take it easy next time. Mashed the buttons till they smoked, not a drop of mana left."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Duration:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Cast Interval:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%Ability Cooldown Reduction:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_manacost_reduction"	"%Mana Cost Reduction:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Triggered abilities target nearby enemy heroes first. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Invisibility, teleport, channeled and transformation abilities are never cast."
+
+		"DOTA_Tooltip_modifier_trigger_on_active"						"Butterfly Effect: Purple"
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Automatically casting abilities and offensive items on nearby enemies. Cooldowns reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, mana costs reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING%%%</b></font>."
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"									"<font color='#87CEEB'>Butterfly Effect: Cyan</font>"
-		"DOTA_Tooltip_ability_ability_charge_damage_Description"						"<h1><font color='#87CEEB'>Passive: Focus</font></h1>Focus and calm, accumulating energy when abilities are off cooldown but not cast, amplifying the first damage dealt by the next cast.<br><br>Ultimate abilities start counting after %ultimate_ready_delay% seconds of charging, normal abilities after %normal_ready_delay% seconds of charging.<br>Upon reaching the threshold, gain an additional %base_amplify%x base amplification.<br>Damage amplification effect lasts %amplify_duration% seconds.<br>Maximum amplification multiplier: %max_times%x."
+		"DOTA_Tooltip_ability_ability_charge_damage_Description"						"Focus and calm, accumulating energy when abilities are off cooldown but not cast, amplifying the first damage dealt by the next cast.<br><br>Ultimate abilities start counting after %ultimate_ready_delay% seconds of charging, normal abilities after %normal_ready_delay% seconds of charging.<br>Upon reaching the threshold, gain an additional %base_amplify%x base amplification.<br>Damage amplification effect lasts %amplify_duration% seconds.<br>Maximum amplification multiplier: %max_times%x."
 		"DOTA_Tooltip_ability_ability_charge_damage_Lore"								"You, holding back this... one ability for how long?"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display"							"Focus"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display_Description"				"Next cast will deal %dMODIFIER_PROPERTY_TOOLTIP2%%% damage."
@@ -1293,6 +1329,7 @@
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note0"									"Whirlwind attacks can critically strike and trigger attack modifiers, but can also miss."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note1"									"A target cannot be selected again for the next %repeat_block_count% attacks unless no other target is available."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note2"									"Attacks pause while disarmed, stunned, hexed, or channeling. Buildings, wards, invulnerable, invisible, and unseen units are ignored."
+		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"									"The level 25 talent's kill cooldown reduction can only trigger once per Whirlwind."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_duration"									"DURATION:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_attacks_per_second"							"ATTACKS PER SECOND:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_damage_reduction"								"%ATTACK DAMAGE REDUCTION:"
@@ -1360,6 +1397,52 @@
 		//
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
+
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot Awakened</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Split Shot is always active and can switch to mana-restoring magic arrows. With Aghanim's Scepter, the main arrow periodically petrifies enemy heroes."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Medusa magically splits her shot into several arrows. These arrows deal a lower percent of her normal damage.<br><br><font color='#d000ff'>Awakening:</font> Split Shot is always active.<br>Toggle on to fire magic arrows that deal the same amount as <font color='#05CAFF'>magical damage</font>. Each arrow that hits restores <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> of max mana."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Allows on-hit effects to apply to the secondary attacks from Split Shot. Increases arrow count.<br><br><font color='#d000ff'>Awakening:</font> Once Stone Gaze is learned, the main arrow <font color='#2DD5E4'>petrifies</font> the enemy hero it hits for the same time as Stone Gaze's petrify, at most once every %stone_cooldown% seconds."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"Magic arrows trigger spell lifesteal instead of attack lifesteal."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"Magic arrows ignore spell amplification and remain physical against buildings."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_damage_modifier_tooltip"					"%ATTACK DAMAGE:"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_arrow_count"								"EXTRA TARGETS:"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown"		"Petrifying Arrow Cooldown"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown_Description"		"Once this expires, the next main arrow that hits an enemy hero petrifies it."
+
+		// 英雄 哈斯卡觉醒
+		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break Awakened</font>"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break becomes a ground target ability, damaging and slowing all enemies in the area where Huskar lands."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for %immunity_duration% seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has %spell_reduce%%% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Forces enemies in the landing area to attack Huskar for %taunt_duration% seconds and increases cast range."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Damage is not affected by spell amplification nor spell lifesteal."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"Huskar's health cost is paid only once per leap."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"RADIUS:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%DAMAGE:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%SELF HEALTH COST:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_movespeed"								"%MOVEMENT SLOW:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"ATTACK SPEED SLOW:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"SLOW DURATION:"
+
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The radius of Anchor Smash is Tidehunter's attack range plus %additional_range% units.<br><br><font color='#00CED1'>Autocast: </font>Anchor Smash casts automatically when enemies are nearby.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, Anchor Smash applies Gush's damage and effects to enemies hit.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%%</b></font> chance to grant a fish, and an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%%</b></font> chance."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Stolen from one of Admiral Kunkka's flagships, Leviathan's heavy anchor proves useful as a melee weapon."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"Anchor Smash casts automatically when enemies are nearby and applies Gush's damage and effects. Tidehunter automatically eats his own fish and can earn extra fish by killing creeps or Roshan."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Anchor Smash works on all Ancient creeps except for Roshan."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Damage done by Anchor Smashes triggered by Kraken Shell Cleanse is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ATTACK BONUS DAMAGE:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%DAMAGE REDUCTION:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"DURATION:"
+
+		// 英雄 裂魂人觉醒
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker Awakened</font>"
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>Charge of Darkness Awakened</font>"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"Boots grant percentage attack damage, and Charge of Darkness can charge freely toward the ground."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"Spirit Breaker fixes his sight on an enemy unit and starts charging through all objects, starting at %min_movespeed_bonus_pct%%% of the bonus speed and reaching his max speed after %windup_time%s.<br><br>All enemy units passed through and the targeted unit will be hit by a Greater Bash. If the targeted unit dies, Spirit Breaker will change his target to the nearest enemy unit to that location.<br><br><font color='#d000ff'>Awakening:</font><br>Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed.<br><font color='#FFFFFF'><b>Target the ground</b></font> to charge as far as possible in that direction. While charging, <font color='#FFFFFF'><b>right-click the ground or the minimap</b></font> to change direction.<br>Gains <font color='#FFCC66'>Debuff Immunity</font> and %spell_reduce%%% Magic Resistance while charging."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"CHARGE BONUS SPEED:"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"STUN DURATION:"
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Morphling Awakened</font>"
@@ -1600,9 +1683,9 @@
 
 		// Monkey King Awakened
 		"DOTA_Tooltip_ability_special_bonus_unique_monkey_king_upgrade"					"<font color='#d000ff'>Monkey King Awakened</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_monkey_king_upgrade_Description"		"Boundless Strike gains <font color='#FFFFFF'><b>200</b></font> bonus damage and <font color='#FFFFFF'><b>700</b></font> cast range.<br>Can cast Defy while disabled.<br>When casting Defy, gains the <font color='#FFCC66'>Black King Bar</font> effect until the ability ends."
+		"DOTA_Tooltip_ability_special_bonus_unique_monkey_king_upgrade_Description"		"Boundless Strike gains <font color='#FFFFFF'><b>200</b></font> bonus damage and <font color='#FFFFFF'><b>700</b></font> cast range.<br>Can cast Defy while disabled.<br>When casting Defy, gains the <font color='#FFCC66'>Black King Bar</font> effect until the ability ends.<br>During Defy, every <font color='#FFFFFF'><b>4</b></font> attacks cast Boundless Strike toward the target."
 		"DOTA_Tooltip_modifier_special_bonus_unique_monkey_king_upgrade"					"<font color='#d000ff'>Monkey King Awakened</font>"
-		"DOTA_Tooltip_modifier_special_bonus_unique_monkey_king_upgrade_Description"		"Boundless Strike gains <font color='#FFFFFF'><b>200</b></font> bonus damage and <font color='#FFFFFF'><b>700</b></font> cast range.<br>Can cast Defy while disabled.<br>When casting Defy, gains the <font color='#FFCC66'>Black King Bar</font> effect until the ability ends."
+		"DOTA_Tooltip_modifier_special_bonus_unique_monkey_king_upgrade_Description"		"Boundless Strike gains <font color='#FFFFFF'><b>200</b></font> bonus damage and <font color='#FFFFFF'><b>700</b></font> cast range.<br>Can cast Defy while disabled.<br>When casting Defy, gains the <font color='#FFCC66'>Black King Bar</font> effect until the ability ends.<br>During Defy, every <font color='#FFFFFF'><b>4</b></font> attacks cast Boundless Strike toward the target."
 
 		// Winter Wyvern Awakened
 		"DOTA_Tooltip_ability_special_bonus_unique_winter_wyvern_upgrade"					"<font color='#d000ff'>Winter's Curse Awakened</font>"
@@ -1736,7 +1819,7 @@
 		"DOTA_Tooltip_ability_monkey_king_defy_duration"					                    "DURATION:"
 		"DOTA_Tooltip_ability_special_bonus_unique_monkey_king_defy_duration"    "+{s:bonus_duration} Defy Duration"
 		"DOTA_Tooltip_modifier_monkey_king_defy" "Defy"
-		"DOTA_Tooltip_modifier_monkey_king_defy_Description"	"Gaining %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% incoming Damage Reduction and %dMODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING%%% Status Resistance."
+		"DOTA_Tooltip_modifier_monkey_king_defy_Description"	"Gaining %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% incoming Damage Reduction and %dMODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING%%% Status Resistance. When awakened, each attack adds 1 stack. At <font color='#FFFFFF'><b>4</b></font> stacks, Boundless Strike is released toward the attack target."
 
 		// 小小 tiny
 		"DOTA_Tooltip_ability_special_bonus_unique_tiny_toss_damage"  "+{s:bonus_toss_damage} Toss Damage"
@@ -2879,24 +2962,13 @@
 
 		// item_abyssal_blade_v2 一闪
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2"									"Flash"
-		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1>Active: Flash</h1>Teleport to a target enemy unit and stun it for %stun_m% seconds and deals %active_damage_base% plus %active_damage_multi% * your current strength as pure damage.<br><br>Pierces Debuff Immunity.<br><br>Cast Range: %abilitycastrange%\n<h1>Passive: <font color='#F19B8F'>Power of Sacred Divination</font></h1>Grants melee heroes a %ch_m%%% chance on hit to stun the target for %stun% seconds and deal %damatt% bonus physical damage. Bash chance for ranged heroes is %ch_r%%%.\n<h1>Passive: <font color='#f15b47'>Bleak</font></h1>Grants a %block_chance%%% chance to block %block_damage% damage from incoming attacks for both melee and ranged heroes."
+		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1><font color='#FFFF00'>Active: Flash</font></h1>Teleport to a target enemy unit and <font color='#2DD5E4'>stun</font> it for %stun_m% seconds and deals %active_damage_base% plus %active_damage_multi% * your current strength as <font color='#FFE56E'>pure damage</font>.<br><br>Pierces Debuff Immunity.<br><br>Cast Range: %abilitycastrange%\n<h1><font color='#F19B8F'>Passive: Power of Sacred Divination</font></h1>Grants melee heroes a %bash_chance_melee%%% chance on hit to <font color='#2DD5E4'>stun</font> the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage. Bash chance for ranged heroes is %bash_chance_ranged%%%.\n<h1><font color='#f15b47'>Passive: Bleak</font></h1>Grants a %block_chance%%% chance to block %block_damage% damage from incoming attacks for both melee and ranged heroes."
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_Lore"                  				"Why is it called 'Flash' and not 'Blink?'"
-		"DOTA_Tooltip_modifier_item_abyssal_blade_v2_debuff"							"Stunned"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_strength"						"+$str"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health_regen"					"+$hp_regen"
 
-		// item_heavens_halberd_v2 天堂2
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2"                      				"Heaven's Lament"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_description"							"<h1>Active: Heaven's Rage</h1>Disarm all enemy units within %knockback_range% of yourself and knock them back %knockback_distance% units.<br>Disarm Duration: %disarm_con_base%s + STR/%disarm_con_per_str% seconds. Max duration is %disarm_con_max% seconds.\n<h1>Passive: Heaven's Wrath</h1>Attacks have a %attch%%% chance of disarming the target for %disarm% seconds. This effect can only be triggered once every 5 seconds."
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_evasion"						"%+$evasion"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_status_resistance"					"%+Status Resistance"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_hp_regen_amp"							"%+$restoration_amp"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_resist"							"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_lifesteal"					    "%+$spell_lifesteal"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_mana_re"					    		"+$mana_regen"
 
 		// item_adi_king 阿迪王
 		"DOTA_Tooltip_ability_item_adi_king"										"Advanced Phase Boots"
@@ -2924,15 +2996,15 @@
 
 		// item_blue_fantasy 苍蓝幻想
 		"DOTA_Tooltip_ability_item_blue_fantasy"									"Blue Fantasy"
-		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1>Active: <font color='#FFFF00'>Destruction</font></h1> Applies a debuff for %mute_duration% seconds on a target enemy unit. The debuff <font color='#f15b47'>Dispels, Breaks, Mutes, and negates all Evasion.</font><br><br>The debuff will also continuously dispel the target, slow their movement speed by %slow_pct%%%, attack speed by %attack_slow%, and reduces Health Restoration and Incoming Heals by %hp_regen_reduction%%%, while dealing <font color='#FFFF00'>%max_hp_dmg_pct%%%</font> of their maximum health as <font color='#FFCC66'>pure damage</font> every second.\n<h1>Passive: Feedback</h1>Each attack burns %mana_base% mana, and deals physical damage equal to the mana burned."
-		"DOTA_Tooltip_ability_item_blue_fantasy_int"								"+$int"
-		"DOTA_Tooltip_ability_item_blue_fantasy_agi"								"+$agi"
+		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>Active: Destruction</font></h1>Applies a debuff for %mute_duration% seconds on a target enemy unit. The debuff <font color='#f15b47'>Dispels, Breaks, Mutes, and negates all Evasion.</font><br><br>The debuff will also continuously dispel the target, slow their movement speed by %slow_pct%%%, attack speed by %attack_slow%, and reduces Health Restoration and Incoming Heals by %hp_regen_reduction%%%, while dealing <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> of their maximum health as <font color='#FFE56E'>pure damage</font> every second.\n<h1><font color='#5CB8FF'>Passive: Feedback</font></h1>Each attack burns %feedback_mana_burn% mana, and deals physical damage equal to the mana burned."
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_intellect"								"+$int"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_agility"								"+$agi"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_regen"						"+$hp_regen"
 		"DOTA_Tooltip_ability_item_blue_fantasy_Lore" 								"The voice of Hades, the one who hears it will soon meet their untimely demise."
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"Song of Destruction"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"Items muted, passives and evasion disabled, Health Restoration and Incoming Heals reduced by %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, and being constantly dispelled of buffs. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Losing 4%% of maximum health per second."
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"Destruction"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"Items muted, passives and evasion disabled, and buffs are constantly dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, health regeneration and healing reduced by 80%%. Taking 4%% of maximum health as pure damage per second."
 
 		// item_wasp_despotic 大核荣耀
 		"DOTA_Tooltip_ability_item_wasp_despotic"					"Despotic Wasp"
@@ -3620,13 +3692,6 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_bonus_mana"							"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_cast_range_bonus"					"+$cast_range"
 
-		// item_disperser_chaos 混沌·散魂剑
-		"DOTA_Tooltip_ability_item_disperser_chaos"									"<font color='#FF4500'>Chaotic Disperser</font>"
-		"DOTA_Tooltip_ability_item_disperser_chaos_Description"						"<h1>Active: Suppress</h1> Dispels both the wearer and the target. Enemy targets are slowed for %enemy_effect_duration% seconds. Allied targets gain bonus movespeed and %slow_resist%%% slow resistance for %ally_effect_duration% seconds. Caster is always granted the ally benefit on cast.<br><br>Both movement speed reduction and increase start at %phase_movement_speed%%% and gradually decrease to 0 over the course of the buff duration.<br>Dispel Type: <span class=\"GameplayValues GameplayVariable\">Basic Dispel</span>\n\n<h1>Passive: Manabreak</h1>Each attack burns %feedback_mana_burn% mana from the target, and deals %damage_per_burn% physical damage per burned mana."
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_agility"					"+$agi"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_intellect"					"+$int"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_damage"					"+$damage"
-
 
 		// 融合符文系列
 		// 鹰眼符文
@@ -3635,7 +3700,7 @@
 
 		// 禁忌符文
 		"DOTA_Tooltip_ability_item_fusion_forbidden"									"Forbidden Rune"
-		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Forbidden Staff, Forbidden Blade"
+		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Forbidden Staff"
 
 		// 暴虐符文
 		"DOTA_Tooltip_ability_item_fusion_brutal"										"Brutal Rune"
@@ -3651,7 +3716,7 @@
 
 		// 暗影符文
 		"DOTA_Tooltip_ability_item_fusion_shadow"										"Shadow Rune"
-		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Shadow Judgment, Shadow Staff"
+		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Shadow Staff"
 
 		// 魔化符文
 		"DOTA_Tooltip_ability_item_fusion_magic"										"Magic Rune"
@@ -3702,19 +3767,6 @@
 		"DOTA_Tooltip_modifier_item_forbidden_staff_sheep_Description"					"You are weak. Cannot perform any actions except to try to run away. Reduce magic resistance (flat)."
 
 
-		// 禁忌战刃
-		"DOTA_Tooltip_Ability_item_forbidden_blade"										"<font color='#8B008B'>Forbidden Blade</font>"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Description"							"<h1><font color='#8B008B'>Active: Forbidden Prison</font></h1>Enemy units in the target area are subject to the effects of Flash, Lightning Storm, and Song of Destruction.<br><br>Flash Stun Duration: %stun_duration% seconds.<br>Flash Damage: %active_damage_base% base damage plus %active_damage_multi%%% of your primary attribute as pure damage<br>Lightning Storm Damage: %lightning_damage%<br>Song of Destruction: Lasts %mute_duration% seconds and disables passives, evasion, and items while crippling healing, and movement/attack speed.<br><br>Radius: %radius%"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Lore"								"The forbidden blade, severing all."
-		"DOTA_Tooltip_ability_item_forbidden_blade_Note0"								"Flash's stun pierces debuff immunity."
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_forbidden_blade_spell_amp"							"%+Spell Amplification"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_aoe"							"+$aoe_bonus"
 
 		// 归海一刀
 		"DOTA_Tooltip_Ability_item_switchable_crit_blade"								"Guihai Blade"
@@ -3791,28 +3843,26 @@
 		"DOTA_Tooltip_modifier_item_dracula_mask_active"								"Vampiric Feast"
 		"DOTA_Tooltip_modifier_item_dracula_mask_active_Description"					"Increases lifesteal to %dMODIFIER_PROPERTY_TOOLTIP%%%, spell lifesteal to %dMODIFIER_PROPERTY_TOOLTIP2%%%, attack speed by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, and movement speed by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Reduces damage taken by 30% and grants slow immunity."
 
-		// 暗影裁决
-		"DOTA_Tooltip_Ability_item_shadow_judgment"										"Shadow Judgment"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Description"							"<h1>Active: Shadow Trial</h1>Afflicts the target with Shadow Trial, fusing all debuff effects from Flash, Blue Fantasy, and Ultra Bloodthorn.<br><br>Flash: Blinks behind the target and stuns for %stun_duration% seconds, dealing %active_damage_base%+%active_damage_multi%x[Primary Attribute] pure damage<br>Blue Fantasy: Continuously dispels buffs, disables items and passives for %mute_duration% seconds, slows by %slow_pct%%%, reduces attack speed by %attack_slow%, deals %max_hp_dmg_pct%%% max health as pure damage per second, and reduces healing by %hp_regen_reduction%%%<br>Ultra Bloodthorn: Silences for %silence_duration% seconds, dealing %silence_damage_percent%%% of damage taken during that time as bonus magic damage on expiry<br><br>Cast Range: %abilitycastrange%"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Lore"								"The shadow's judgment is absolute."
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_intellect"						"+$int"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_mana_regen"					"+$mana_regen"
-		"DOTA_Tooltip_ability_item_shadow_judgment_spell_amp"							"%+$spell_amp"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note0"								"The Flash effect deals pure damage, ignoring spell immunity."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note1"								"The Blue Fantasy effect continuously dispels buffs on the target."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note2"								"The Blue Fantasy max health damage is not affected by Spell Amplification."
+		// item_war_lament 止战之殇
+		"DOTA_Tooltip_Ability_item_war_lament"									"Lament of War"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1><font color='#FFFF00'>Active: Heaven's Finale</font></h1>Blinks in front of the target and <font color='#2DD5E4'>stuns</font> it for %stun_duration% seconds, dealing %active_damage_base%+%active_damage_multi%x[Primary Attribute] <font color='#FFE56E'>pure damage</font>.<br><br>For %mute_duration% seconds the target's <font color='#f15b47'>items, passives and evasion are disabled</font>, its buffs are continuously dispelled, and it takes <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> of max health as <font color='#FFE56E'>pure damage</font> per second.<br><br>Also <font color='#FFFFFF'>dispels</font> buffs from all enemies within %radius% range, and for %splash_duration% seconds <font color='#f15b47'>disarms</font> them, slows their movement speed by %splash_slow_pct%%%, and reduces their health regeneration and healing by %hp_regen_reduction%%%. Enemies other than the target take %splash_damage_pct%%% of the damage.<br><br>Cast Range: %abilitycastrange%\n<h1><font color='#5CB8FF'>Passive: Feedback</font></h1>Each attack burns %feedback_mana_burn% mana from the target and deals the same amount as physical damage.\n<h1><font color='#F19B8F'>Passive: Power of Sacred Divination</font></h1>Attacks have a %bash_chance_melee%%% chance for melee and %bash_chance_ranged%%% for ranged to <font color='#2DD5E4'>stun</font> the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage.\n<h1><font color='#E8A33D'>Passive: Riposte</font></h1>While an enemy hero is within %close_radius% range, Heaven's Finale gains %buff_cooldown_acceleration_pct%%% cooldown acceleration."
+		"DOTA_Tooltip_ability_item_war_lament_Lore"									"War to end war, and a lament at the end."
+		"DOTA_Tooltip_ability_item_war_lament_Note0"									"The primary target's stun and damage ignore spell immunity. The other effects do not affect spell-immune targets."
+		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_agility_passive"									"+$agi"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_intellect"									"+$int"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_damage_passive"									"+$damage"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
+		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+Slow Resistance"
 
-		"DOTA_Tooltip_modifier_shadow_judgment_mute"									"Shadow Judgment: Finale of Destruction"
-		"DOTA_Tooltip_modifier_shadow_judgment_mute_Description"						"Items are muted, passives and evasion are disabled, all health restoration is reduced by %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, and buffs are continuously dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Loses 4%% of max health per second."
-
-		"DOTA_Tooltip_modifier_shadow_judgment_silence"									"Shadow Judgment: Soul Tear"
-		"DOTA_Tooltip_modifier_shadow_judgment_silence_Description"						"Silenced. When the effect ends, %dMODIFIER_PROPERTY_TOOLTIP%%% of the damage taken while it lasts is dealt as additional magical damage."
+		"DOTA_Tooltip_modifier_item_war_lament_debuff"									"Heaven's Finale"
+		"DOTA_Tooltip_modifier_item_war_lament_debuff_Description"									"Items muted, passives and evasion disabled, and buffs are constantly dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, health regeneration and healing reduced by 80%%. Taking 4%% of maximum health as pure damage per second."
+		"DOTA_Tooltip_modifier_item_war_lament_slow"									"Heaven's Finale"
+		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
 
 		// 暗影法杖
 		"DOTA_Tooltip_Ability_item_shadow_impact"										"Shadow Staff"
@@ -3928,10 +3978,6 @@
 		"DOTA_Tooltip_ability_item_skill_reset"											"Skill Forget Tome"
 		"DOTA_Tooltip_ability_item_skill_reset_Description"								"<h1>Use: Forget</h1>Choose one extra passive ability gained from the Passive Skill Tome to forget. Refunds its spent skill points and one Passive Skill Tome use.\nHero innate abilities and abilities from the starting lottery cannot be forgotten."
 		"DOTA_Tooltip_ability_item_skill_reset_Lore"									"A pill for regrets."
-
-		"DOTA_Tooltip_Ability_item_rune_transmuter_random"								"Rune Signer"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Description"					"<h1>Use: Re-sign</h1>Re-signs the owner mark on all runes in your inventory.<br><br>Only affects runes not owned by you; has no effect on your own runes."
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Lore"							"Curiosity is best saved for runes that are not yours."
 
 		"DOTA_Tooltip_Ability_item_rune_transmuter_advanced"							"Advanced Rune Transmuter"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Description"				"<h1>Use: Transmute</h1>Smelts all runes in your inventory and transforms them into random types, ignoring original owner.<br><br><font color='#4CAF50'>Cannot fail, and prioritizes transforming into rune types not currently in your inventory.</font>"

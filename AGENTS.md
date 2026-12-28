@@ -42,6 +42,7 @@ Claude Code 直接读 `.claude/skills`；Codex 与 DSH 读仓库下的 `.agents/
 | 创建分支、commit、push、开 PR | `create-pr` |
 | 生成 Steam 更新日志（Release Note） | `release-note` |
 | 把纠正与新约定沉淀进文档 | `doc-update` |
+| 汇总、分析玩家反馈（启动器、游戏内、网站），定修不修（只在主目录用） | `feedback-review` |
 | 整理 issue、调整优先级与「开发计划」项目排布 | `issue-triage` |
 | 给 issue 定 spec 交给 agent 自动做，处理 agent 留下的问题 | `issue-spec` |
 | 按 issue 正文实现一条 issue、开 PR，合并条件全过时合入 `develop` | `issue-impl` |
@@ -59,6 +60,7 @@ Claude Code 直接读 `.claude/skills`；Codex 与 DSH 读仓库下的 `.agents/
 | bot 战斗物品使用规则 | `bot-item-usage` |
 | 电脑 AI 决策与移动异常 | `bot-ai-tuning` |
 | 电脑英雄技能加点（Bot.Build） | `update-bot-hero-build` |
+| 按线上数据加强、削弱英雄、物品、抽奖奖励与电脑 | `balance-tuning` |
 | Dota 2 官方发版后的本图同步总流程（英雄改动等） | `dota-patch-sync` |
 | 官方更新了地形，同步本图地图（vmap、编译三张图、不朽庭院特效） | `dota-map-update` |
 
@@ -84,7 +86,7 @@ Claude Code 直接读 `.claude/skills`；Codex 与 DSH 读仓库下的 `.agents/
 
 - `AskUserQuestion`：在对话里列出选项向用户提问，等回答再继续
 - 「调用 xxx skill」：读 `.claude/skills/xxx/SKILL.md` 并照做
-- 派 SubAgent 并指定档位（最便宜档 / 主力档）：用你自己的子任务机制，没有就直接做，档位忽略
+- 派 SubAgent：用你自己的子任务机制，没有就直接做
 - `CLAUDE.md` 自动加载：按第 2 节手动读
 
 二次元版与原版的同步规则、以谁为准和差异清单见 docs/anime-sync.md，同步原版或改动差异清单里的内容前先读它。

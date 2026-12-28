@@ -76,6 +76,9 @@ no_support_abilitys = {
 	dawnbreaker_converge = 1,   -- 破晓辰星 聚合
 	earth_spirit_stone_caller = 1, -- 大地之灵 残岩
 
+	-- 蝴蝶效应
+	ability_trigger_on_active = 1, -- 紫蝴蝶：重放会延长 buff 并重置冷却
+
 	-- 两段式与内部技能
 	alchemist_unstable_concoction = 1,    -- 炼金术士 不稳定化合物
 	alchemist_unstable_concoction_throw = 1, -- 炼金术士 不稳定化合物投掷
@@ -84,6 +87,7 @@ no_support_abilitys = {
 
 	-- 攻击模式与法球
 	medusa_split_shot = 1,        -- 美杜莎 分裂箭
+	medusa_split_shot_awaken = 1,
 	drow_ranger_frost_arrows = 1, -- 卓尔游侠 霜冻之箭
 	huskar_burning_spear = 1,     -- 哈斯卡 火矛
 	enchantress_impetus = 1,      -- 魅惑魔女 推进
@@ -98,8 +102,10 @@ no_support_abilitys = {
 	void_spirit_dissimilate = 1,         -- 虚无之灵 异化
 	puck_illusory_orb = 1,               -- 帕克 幻象法球
 	spirit_breaker_charge_of_darkness = 1, -- 裂魂人 暗影冲刺
+	spirit_breaker_charge_of_darkness_awaken = 1,
 	rattletrap_hookshot = 1,             -- 发条技师 发射钩爪
 	shredder_timber_chain = 1,           -- 伐木机 伐木锯链
+	huskar_life_break_awaken = 1,
 	huskar_life_break = 1,               -- 哈斯卡 牺牲
 	pangolier_swashbuckle = 1,           -- 石鳞剑士 虚张声势
 	pangolier_gyroshell = 1,             -- 石鳞剑士 地雷滚滚

@@ -1,31 +1,8 @@
 import { Tier } from '../shared/tier';
 
-export const treasuredItems = [
-  'item_bfury_copy',
-  'item_radiance_copy',
-  'item_blade_mail_copy',
-  'item_heart_copy',
-  'item_aghanim_bundle',
-  'item_haste_moon_bundle',
-  'item_berserkers_sabatons_copy',
-  'item_echo_sabre_2_copy',
-  'item_hydras_breath_copy',
-  'item_hand_of_midas_copy',
-  'item_starforge_copy',
-  'item_dagon_ultra_copy',
-];
-
 export const itemTiers: Tier[] = [
   {
-    level: 7,
-    names: ['item_tome_of_luoshu', 'item_passive_skill_tome'],
-  },
-  {
     level: 6,
-    names: ['item_awaken_stone', 'item_inventory_slot_unlock'],
-  },
-  {
-    level: 5,
     names: [
       'item_fusion_hawkeye',
       'item_fusion_forbidden',
@@ -38,6 +15,15 @@ export const itemTiers: Tier[] = [
     ],
   },
   {
+    level: 5,
+    names: [
+      'item_tome_of_luoshu',
+      'item_passive_skill_tome',
+      'item_inventory_slot_unlock',
+      'item_awaken_stone',
+    ],
+  },
+  {
     level: 4,
     names: [
       'item_tome_of_ability_reset',
@@ -45,7 +31,6 @@ export const itemTiers: Tier[] = [
       'item_tome_of_intelligence',
       'item_tome_of_strength',
       'item_roshans_banner',
-      'item_treasure_bottle',
       'item_treasure_cheese',
     ],
   },
@@ -53,7 +38,6 @@ export const itemTiers: Tier[] = [
     level: 3,
     names: [
       'item_consumable_gem',
-      'item_candy_candy',
       'item_horn_of_battle_greater',
       'item_treasure_inventory_fragment',
       'item_treasure_attribute_fragment',
@@ -62,12 +46,27 @@ export const itemTiers: Tier[] = [
   },
   {
     level: 2,
-    names: ['item_tome_of_knowledge', 'item_great_famango', 'item_treasure_slot_machine'],
+    names: [
+      'item_treasure_slot_machine',
+      'item_treasure_bottle',
+      'item_tome_of_knowledge',
+      'item_haste_moon_bundle',
+      'item_aghanim_bundle',
+      'item_heart_copy',
+      'item_hydras_breath_copy',
+    ],
   },
   {
     level: 1,
     names: [
-      ...treasuredItems,
+      'item_bfury_copy',
+      'item_radiance_copy',
+      'item_blade_mail_copy',
+      'item_berserkers_sabatons_copy',
+      'item_echo_sabre_2_copy',
+      'item_hand_of_midas_copy',
+      'item_starforge_copy',
+      'item_dagon_ultra_copy',
       'item_treasure_salve',
       'item_treasure_clarity',
       'item_treasure_mango',
