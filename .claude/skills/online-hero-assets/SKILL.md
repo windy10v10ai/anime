@@ -53,6 +53,8 @@ game/resource/flash3/images/spellicons/custom/windyanime/<ability_name>.png
 
 配置时逐项核对技能名、文件名和大小写完全一致。原版已有 texture 时直接复用原名，不为它复制自定义 PNG；不要把技能图标套用物品图标的 content 副本或 `images_items.xml` 登记流程。
 
+不要在 `game/panorama/images/spellicons/` 放与官方同名的图，会盖住官方图标；抽奖池里的技能还要登记到 `src/panorama/react/hud_lottery/dota-icons.ts`。
+
 ## 验证清单
 
 - 三个必同步脚本的 `imagefile` 条目一致。

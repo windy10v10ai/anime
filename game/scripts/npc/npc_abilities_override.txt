@@ -3044,6 +3044,7 @@
 	// 踏
 	"primal_beast_trample"
 	{
+		"AbilityTextureName"			"custom/windyanime/primal_beast_trample"
 		"MaxLevel"						"5"
 		"AbilityValues"
 		{
@@ -3625,6 +3626,7 @@
 	// 本命一击
 	"skeleton_king_mortal_strike"
 	{
+		"AbilityTextureName"			"custom/windyanime/skeleton_king_mortal_strike"
 		"MaxLevel"						"5"
 		"AbilityValues"
 		{
@@ -11585,6 +11587,7 @@
 	// 妖术
 	"shadow_shaman_voodoo"
 	{
+		"AbilityTextureName"			"custom/windyanime/shadow_shaman_voodoo"
 		"MaxLevel"						"5"
 		"AbilityCastRange"				"750"		// 550
 		"AbilityCooldown"				"20 18 16 14 12"	// 24 20 16 12
@@ -11636,6 +11639,7 @@
 	// 群蛇守卫
 	"shadow_shaman_mass_serpent_ward"
 	{
+		"AbilityTextureName"			"custom/windyanime/shadow_shaman_mass_serpent_ward"
 		"AbilityCooldown"				"90"		// 110
 		"AbilityValues"
 		{
