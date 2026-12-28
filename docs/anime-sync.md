@@ -65,7 +65,7 @@
 
 ## 已知问题
 
-- Workshop Manager 里二次元版那一行显示 `FileID: 18446744073709551615`（无效编号），不是 `3788870952`，执行者据此无法确认是否选对了行，不要代为提交
+- Workshop Manager 里二次元版那一行显示 `FileID: 18446744073709551615`（无效编号），不能靠编号认行。提交前用 `GetPublishedFileDetails`（免 key 的 Steam 接口）查 `3788870952`，把标题、`time_created`、`time_updated`（换算成本机时区）与该行的 Title、Date Created、Last Updated 逐项核对，精确到秒都一致，且上传表单里的目录是 `windyanime`，才提交，有一项对不上就停下问用户
 
 - `eyeherodemo.css` 第 198、373 行是空的 `url("s2r://")`，新编译器会报错（原版也有）
 - Tools 启动会自动重编译一批已跟踪的 `game/` 编译产物，与本次改动无关的不提交
